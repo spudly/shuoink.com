@@ -32,9 +32,37 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npx spudly-tooling check-drift
 
+  # Pull requests only: check-new-warnings intersects ESLint warnings
+  # with the PR diff, so there is nothing to check on a main push —
+  # ci-gate treats this job's skipped result as a pass.
+  new-warnings:
+    name: new warnings
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: read # @spudly/* deps resolve from GitHub Packages
+    steps:
+      # fetch-depth 0: the check needs the PR's merge base against its
+      # target branch, which a shallow checkout lacks.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: '@spudly'
+      - run: npm ci
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm run check-new-warnings
+
   ci-gate:
     name: ci-gate
-    needs: [ci]
+    needs: [ci, new-warnings]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

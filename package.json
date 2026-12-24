@@ -11,7 +11,7 @@
     "@commitlint/cli": "^21.2.4",
     "@spudly/commitlint-config": "^0.2.0",
     "@spudly/eslint-config": "^0.8.0",
-    "@spudly/tooling": "^0.2.0",
+    "@spudly/tooling": "^0.3.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26",
     "@types/react": "npm:types-react@rc",
@@ -46,6 +46,7 @@
   "scripts": {
     "build": "next build",
     "check-drift": "spudly-tooling check-drift",
+    "check-new-warnings": "spudly-tooling check-new-warnings",
     "dev": "next dev",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
