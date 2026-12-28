@@ -20,7 +20,7 @@
     "eslint": "^10.17.0",
     "github-actionlint": "^1.7.12",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.7.1",
     "postcss": "^8",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
